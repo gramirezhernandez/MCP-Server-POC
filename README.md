@@ -94,6 +94,8 @@ Most MCP clients allow you to register a stdio server by command + args. Example
 }
 ```
 
+> Important: Use an **absolute path** for `todo_server.py`. That way the server can be launched (and show as **connected**) even when your client is running from a different project or folder.
+
 ## Using it with Factory.ai (Droid)
 
 Factory can run this as a **stdio MCP server** and expose its tools inside Droid sessions.
@@ -136,4 +138,7 @@ Create `.factory/mcp.json` in the repo root:
 Notes:
 
 - Project configs are meant to be committed and shared. Do not put secrets in them.
-- Droid also supports a user config at `~/.factory/mcp.json` for per-user servers.
+- Use an **absolute path** in `args`. Relative paths often break when the session starts from another working directory.
+- If you want this server available from **other projects/folders**, add the same entry to your **user** config:
+  - macOS/Linux: `~/.factory/mcp.json`
+  - Windows: `%USERPROFILE%\.factory\mcp.json`
